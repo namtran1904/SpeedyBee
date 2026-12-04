@@ -1,0 +1,35 @@
+# hwdef-bl.dat cho MasterH743 Bootloader
+MCU STM32H7xx STM32H743xx
+APJ_BOARD_ID AP_HW_MATEKH743
+
+# ----------------- FLASH -----------------
+FLASH_SIZE_KB 2048
+FLASH_REVERSE_START_KB 0
+FLASH_BOOTLOADER_LOAD_KB 128
+
+# ----------------- QUARTZ -----------------
+OSCILLATOR_HZ 24000000
+STM32_PLLM_VALUE 3
+STM32_PLLN_VALUE 120
+STM32_PLLP_VALUE 2
+STM32_PLLQ_VALUE 8
+
+# ----------------- DEBUG SWD -----------------
+define HAL_USE_SWD TRUE
+PA13 SWDIO SWD
+PA14 SWCLK SWD
+
+# ----------------- USB -----------------
+PA11 OTG_FS_DM OTG1
+PA12 OTG_FS_DP OTG1
+
+# ----------------- Cho phép nạp qua UART7 -----------------
+SERIAL_ORDER OTG1 UART7
+PE7 UART7_RX UART7 NODMA
+PE8 UART7_TX UART7 NODMA
+
+# ----------------- kéo chân CS của IMU -----------------
+PE2 IMU_CS CS
+
+
+

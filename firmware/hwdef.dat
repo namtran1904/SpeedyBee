@@ -1,0 +1,95 @@
+# hwdef.dat cho MasterH743 (Custom FC Rev B.1)
+# MCU: STM32H743VIT6 LQFP100
+
+MCU STM32H7xx STM32H743xx
+APJ_BOARD_ID AP_HW_MATEKH743
+FLASH_SIZE_KB 2048
+FLASH_RESERVE_START_KB 128
+
+# ----------------- Lưu tham số cấu hình -----------------
+define HAL_STORAGE_SIZE 32768
+STORAGE_FLASH_PAGE 14
+
+# Cấu hình thạch anh ngoài HSE 24MHz (chạy xung nhịp tối đa 480MHz)
+OSCILLATOR_HZ 24000000
+STM32_PLLM_VALUE 3
+STM32_PLLN_VALUE 120
+STM32_PLLP_VALUE 2
+STM32_PLLQ_VALUE 8
+
+# Tắt JTAG, chỉ giữ SWD để giải phóng PA15, PB3, PB4
+define HAL_USE_SWD TRUE
+PA13 SWDIO SWD
+PA14 SWCLK SWD
+
+# ----------------- USB -----------------
+PA11 OTG_FS_DM OTG1
+PA12 OTG_FS_DP OTG1
+
+# ----------------- MOTORS (TIM1 DShot/BDShot) -----------------
+PE9   TIM1_CH1 TIM1 PWM(1) GPIO(50)
+PE11  TIM1_CH2 TIM1 PWM(2) GPIO(51)
+PE13  TIM1_CH3 TIM1 PWM(3) GPIO(52)
+PE14  TIM1_CH4 TIM1 PWM(4) GPIO(53)
+
+# ----------------- LED & BUZZER -----------------
+# Status LED / WS2812 trên TIM4_CH3
+PB8   TIM4_CH3 TIM4 PWM(5) GPIO(54)
+
+# Buzzer qua low-side N-MOSFET (PA15)
+PA15  BUZZER OUTPUT LOW GPIO(80)
+define HAL_BUZZER_PIN 80
+
+# ----------------- UART / SERIAL -----------------
+# Serial 1: ELRS / CRSF Receiver (USART1)
+PA9   USART1_TX USART1
+PA10  USART1_RX USART1
+
+# Serial 2: GPS (USART2)
+PD5   USART2_TX USART2
+PD6   USART2_RX USART2
+
+# Serial 3: ESC Telemetry (UART7)
+PE8   UART7_TX UART7
+PE7   UART7_RX UART7
+
+# ----------------- I2C BUSES -----------------
+# I2C1: La bàn ngoài (Compass)
+PB6   I2C1_SCL I2C1
+PB7   I2C1_SDA I2C1
+
+# I2C2: Cảm biến khí áp (Barometer DPS310)
+PB10  I2C2_SCL I2C2
+PB11  I2C2_SDA I2C2
+
+# ----------------- SPI1 & IMU -----------------
+PA5   SPI1_SCK SPI1
+PA6   SPI1_MISO SPI1
+PA7   SPI1_MOSI SPI1
+
+PE2   IMU_CS CS
+PD10  IMU_EXTI INPUT
+
+SPIDEV icm42688p SPI1 DEVID1 IMU_CS MODE3 2*MHZ 24*MHZ
+IMU Invensensev3 SPI:icm42688p ROTATION_NONE
+
+# ----------------- SDCARD (SDMMC1 4-bit) -----------------
+PC8   SDMMC1_D0 SDMMC1
+PC9   SDMMC1_D1 SDMMC1
+PC10  SDMMC1_D2 SDMMC1
+PC11  SDMMC1_D3 SDMMC1
+PC12  SDMMC1_CK SDMMC1
+PD2   SDMMC1_CMD SDMMC1
+
+# ----------------- ADC (Voltage & Current) -----------------
+PC0   BATT_VOLT_SENS ADC1 SCALE(1)
+PC1   BATT_CURR_SENS ADC1 SCALE(1)
+
+# Thứ tự cổng COM hiển thị trên Mission Planner
+SERIAL_ORDER OTG1 USART1 USART2 UART7
+
+# Thứ tự ưu tiên I2C: I2C1 là bus 0(La bàn), I2C2 là bus 1(Baro)
+I2C_ORDER I2C1 I2C2
+
+#Khai báo cảm biến Baro DPS310 nằm trên bus 1 (I2C2), địa chỉ I2C 0x76
+BARO DPS310 I2C:1:0x76
