@@ -1,0 +1,182 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "57234c2d-b05a-4897-8beb-05b9a616c906")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 46.99 26.67)
+		(size 33.02 85.09)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "2ef535bc-71fb-40f1-a0ab-5aab2ae68df6")
+		(property "Sheetname" "01_Power_Tree"
+			(at 46.99 25.9584 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_Power_Tree.kicad_sch"
+			(at 46.99 112.3446 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "MasterH743"
+				(path "/57234c2d-b05a-4897-8beb-05b9a616c906"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 215.9 29.21)
+		(size 40.64 96.52)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "72b0befb-df01-495d-91a4-0f07c668bb4b")
+		(property "Sheetname" "02_MCU_Core"
+			(at 215.9 28.4984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_MCU_Core.kicad_sch"
+			(at 215.9 126.3146 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "MasterH743"
+				(path "/57234c2d-b05a-4897-8beb-05b9a616c906"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 100.33 25.4)
+		(size 36.83 92.71)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "88e3bc65-e115-4d78-9478-f668310bc45a")
+		(property "Sheetname" "04_IO_Peripherals"
+			(at 100.33 24.6884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_IO_Peripherals.kicad_sch"
+			(at 100.33 118.6946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "MasterH743"
+				(path "/57234c2d-b05a-4897-8beb-05b9a616c906"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 161.29 25.4)
+		(size 30.48 109.22)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a7df34a4-f392-46d7-9c34-f0a98d0273b1")
+		(property "Sheetname" "03_Sensors"
+			(at 161.29 24.6884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_Sensors.kicad_sch"
+			(at 161.29 135.2046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "MasterH743"
+				(path "/57234c2d-b05a-4897-8beb-05b9a616c906"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

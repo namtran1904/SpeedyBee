@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*.swo
+
+*.txt
+*.log
+secret*
+token*
+
+build/
+*.elf

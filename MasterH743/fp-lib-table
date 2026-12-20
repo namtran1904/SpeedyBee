@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ICM-42688-P")(type "KiCad")(uri "C:/Embedded_Dev/SpeedyBee/libs/ICM-42688-P")(options "")(descr ""))
+  (lib (name "DPS310XTSA1")(type "KiCad")(uri "C:/Embedded_Dev/SpeedyBee/libs/DPS310XTSA1")(options "")(descr ""))
+)
