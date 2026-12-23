@@ -11,3 +11,12 @@ token*
 
 build/
 *.elf
+
+// Kicad backup and temporary files
+*-backups/
+*.lck
+*~
+*.bak
+*.kicad_prl
+_autosave-*
+fp-info-cache
